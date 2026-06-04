@@ -1,0 +1,18 @@
+<hlm-card class="max-w-xs">
+  <img [src]="profile()?.avatar" [alt]="profile()?.name" class="relative z-20 w-full object-cover max-h-80">
+  <hlm-card-header>
+    <h3 hlmCardTitle class="text-2xl text-center font-bold">{{ profile()?.name }} {{ profile()?.lastname }}</h3>
+    <p hlmCardDescription class="text-center mt-2">{{ profile()?.bio }}</p>
+  </hlm-card-header>
+  <hlm-card-footer class="flex flex-col gap-4">
+    <a [href]="profile()?.curriculum" hlmBtn class="w-full" target="_blank">Download CV</a>
+    <hlm-item-group class="w-3/4 grid grid-cols-4 gap-2">
+      @for (account of profile()?.social_accounts; track account.name) {
+      <a hlmItem [href]="account.url" variant="outline" target="_blank"
+        class="flex flex-col items-center justify-center p-2 bg-white">
+        <img [src]="account.icon" [alt]="account.name" class="object-contain" />
+      </a>
+      }
+    </hlm-item-group>
+  </hlm-card-footer>
+</hlm-card>
