@@ -18,6 +18,7 @@ const profileCard = z.object({
 const profileSection = z.object({
   position: z.string(),
   description: z.string(),
+  social_accounts: z.array(socialAccount),
 });
 
 const profileProject = z.object({

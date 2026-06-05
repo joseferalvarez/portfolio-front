@@ -25,4 +25,8 @@ export class ProfileSection {
     if (!this._profile.profileSection()) return [];
     return this._profile.profileSection()?.description.split('\n');
   });
+  protected readonly socialAccounts = computed(() => {
+    if (!this._profile.profileSection()) return [];
+    return this._profile.profileSection()?.social_accounts;
+  });
 }

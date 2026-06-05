@@ -1,7 +1,7 @@
-<section class="profile-section">
+<section>
   <h1 class="flex flex-col text-8xl font-bold">
     @for (word of position(); track $index) {
-    <span>{{ word | uppercase }}</span>
+    <span [class]="$index === 1 ? 'opacity-30' : ''">{{ word | uppercase }}</span>
     }
   </h1>
   <div class="mt-4">
@@ -10,28 +10,22 @@
     }
   </div>
 
-  <hlm-item-group class="mt-10 grid grid-cols-2 gap-5 w-3/4">
-    <a hlmItem href="#" variant="muted" class="flex flex-col items-start p-10">
-      <hlm-item-media variant="icon">
-        <ng-icon name="lucideBriefcaseBusiness" hlm size="lg"></ng-icon>
+  <hlm-item-group class="mt-10 grid grid-cols-2 gap-5">
+
+    @for(socialAccount of socialAccounts(); track socialAccount.name) {
+    <a hlmItem [href]="socialAccount.url" variant="outline" class="flex flex-col items-start p-5 gap-10"
+      [class]="socialAccount.name.replaceAll('.', '_').toLowerCase()" target="_blank">
+      <hlm-item-media variant="image">
+        <img [src]="socialAccount.icon" [alt]="socialAccount.name" class="object-contain" />
       </hlm-item-media>
       <hlm-item-content class="w-full flex flex-col items-center">
-        <hlm-item-title class="text-lg text-center">{{"Experience" | uppercase}}</hlm-item-title>
+        <hlm-item-title class="text-lg text-center">{{`Check out my ${socialAccount.name}` |
+          uppercase}}</hlm-item-title>
       </hlm-item-content>
       <hlm-item-media variant="icon" class="self-end border border-foreground rounded p-1">
         <ng-icon name="lucideArrowRight" hlm size="sm"></ng-icon>
       </hlm-item-media>
     </a>
-    <a hlmItem href="#" variant="muted" class="flex flex-col items-start p-10">
-      <hlm-item-media variant="icon">
-        <ng-icon name="lucideBoxes" hlm size="lg"></ng-icon>
-      </hlm-item-media>
-      <hlm-item-content class="w-full flex flex-col items-center">
-        <hlm-item-title class="text-lg text-center">{{"Projects" | uppercase}}</hlm-item-title>
-      </hlm-item-content>
-      <hlm-item-media variant="icon" class="self-end border border-foreground rounded p-1">
-        <ng-icon name="lucideArrowRight" hlm size="sm"></ng-icon>
-      </hlm-item-media>
-    </a>
+    }
   </hlm-item-group>
 </section>

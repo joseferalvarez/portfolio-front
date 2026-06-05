@@ -30,7 +30,7 @@ export class Profile {
   );
 
   readonly profileProjects = toSignal(
-    this._http.get<IProfileProject>(
+    this._http.get<IProfileProject[]>(
       `${this.apiUrl}/api/v1/home/section/projects/${this.lang()}/${this.profileId}`,
     ),
     { initialValue: null },
