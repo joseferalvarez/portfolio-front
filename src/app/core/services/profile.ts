@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '@env/environment';
 import { LangService } from '@services/lang';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { IProfileCard, IProfileSection, IProfileProject } from '../models/profile';
+import { IProfileCard, IProfileSection, IProfileProject, IProfileExperience } from '../models/profile';
 
 @Injectable({
   providedIn: 'root',
@@ -35,4 +35,10 @@ export class Profile {
     ),
     { initialValue: null },
   );
+
+  readonly profileExperiences = toSignal(
+    this._http.get<IProfileExperience[]>(
+      `${this.apiUrl}/api/v1/home/section/experience/${this.lang()}/${this.profileId}`,
+    )
+  )
 }

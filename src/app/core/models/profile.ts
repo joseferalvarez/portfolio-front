@@ -6,6 +6,12 @@ const socialAccount = z.object({
   icon: z.string(),
 });
 
+const company = z.object({
+  name: z.string(),
+  webpage: z.url(),
+  logo: z.url(),
+});
+
 const profileCard = z.object({
   name: z.string(),
   lastname: z.string(),
@@ -28,6 +34,16 @@ const profileProject = z.object({
   logo: z.url(),
 });
 
+const profileExperience = z.object({
+  position: z.string(),
+  description: z.string(),
+  achievements: z.array(z.string()),
+  init_date: z.iso.date(),
+  end_date: z.iso.date().optional().nullable(),
+  company: company,
+});
+
 export type IProfileCard = z.infer<typeof profileCard>;
 export type IProfileSection = z.infer<typeof profileSection>;
 export type IProfileProject = z.infer<typeof profileProject>;
+export type IProfileExperience = z.infer<typeof profileExperience>;
