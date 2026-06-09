@@ -1,12 +1,19 @@
-<div class="flex flex-row max-w-[1050px] mx-auto gap-20">
-  <div class="w-2/7 min-w-2/7 relative">
-    <div class="sticky top-10 w-full">
-      <profile-card></profile-card>
+<div class="max-w-[1050px] mx-auto relative">
+  <jf-navigation></jf-navigation>
+
+  <div class="flex flex-row gap-15 mt-5">
+    <div class="w-2/7 min-w-2/7 relative">
+      <div class="sticky top-25 w-full">
+        <profile-card></profile-card>
+      </div>
     </div>
-  </div>
-  <div class="flex flex-col gap-20">
-    <profile-section></profile-section>
-    <profile-projects></profile-projects>
-    <profile-experience></profile-experience>
+    <div class="flex flex-col gap-15">
+      <profile-section></profile-section>
+      <profile-projects></profile-projects>
+      <profile-experience></profile-experience>
+      <profile-technologies></profile-technologies>
+      <profile-education></profile-education>
+      <profile-contact></profile-contact>
+    </div>
   </div>
 </div>

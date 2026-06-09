@@ -1,0 +1,38 @@
+<section>
+  <h2 class="flex flex-col text-7xl font-bold">
+    @for (title of title; track $index) {
+    <span [class]="$index === 1 ? 'opacity-30' : ''">{{ title | uppercase }}</span>
+    }
+  </h2>
+
+  <hlm-tabs tab="starred" class="mt-10">
+    <hlm-tabs-list>
+      @for(key of keys(); track key){
+      <button [hlmTabsTrigger]="key">{{key | uppercase}}</button>
+      }
+    </hlm-tabs-list>
+
+    @for(key of keys(); track key){
+    <div [hlmTabsContent]="key">
+      <hlm-item-group class="grid grid-cols-2 gap-5">
+        @for (technology of categories()[key]; track $index) {
+        <a hlmItem [href]="technology.webpage" variant="outline" size="sm" target="_blank" role="listitem">
+          <hlm-item-media variant="icon" size="sm">
+            <div class="bg-gray-100 w-10 h-10 flex items-center justify-center p-1 rounded">
+              <img [src]="technology.logo" [alt]="technology.name" class="object-contain" />
+            </div>
+          </hlm-item-media>
+          <hlm-item-content>
+            <hlm-item-title>{{ technology.name }}</hlm-item-title>
+            <p hlmItemDescription class="max-w-sm text-xs">{{ technology.badge }}</p>
+          </hlm-item-content>
+          <hlm-item-content>
+            <p hlmBadge variant="outline" class="text-xs">{{technology.experience}}</p>
+          </hlm-item-content>
+        </a>
+        }
+      </hlm-item-group>
+    </div>
+    }
+  </hlm-tabs>
+</section>

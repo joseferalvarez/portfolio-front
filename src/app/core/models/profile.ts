@@ -43,7 +43,27 @@ const profileExperience = z.object({
   company: company,
 });
 
+const profileTechnology = z.object({
+  name: z.string(),
+  logo: z.url(),
+  type: z.string(),
+  webpage: z.url(),
+  badge: z.string(),
+  experience: z.enum(['Beginner', 'Intermediate', 'Advanced', 'Expert']),
+  starred: z.boolean(),
+});
+
+const profileEducation = z.object({
+  name: z.string(),
+  description: z.string(),
+  init_date: z.iso.date(),
+  end_date: z.iso.date().optional().nullable(),
+  company: company,
+})
+
 export type IProfileCard = z.infer<typeof profileCard>;
 export type IProfileSection = z.infer<typeof profileSection>;
 export type IProfileProject = z.infer<typeof profileProject>;
 export type IProfileExperience = z.infer<typeof profileExperience>;
+export type IProfileTechnology = z.infer<typeof profileTechnology>;
+export type IProfileEducation = z.infer<typeof profileEducation>;

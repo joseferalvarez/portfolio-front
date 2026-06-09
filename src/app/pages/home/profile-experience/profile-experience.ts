@@ -6,7 +6,7 @@ import { HlmItemImports } from "@spartan-ng/helm/item";
 @Component({
   selector: 'profile-experience',
   templateUrl: './profile-experience.html',
-  imports: [JsonPipe, UpperCasePipe, HlmItemImports, DatePipe]
+  imports: [UpperCasePipe, HlmItemImports, DatePipe]
 })
 export class ProfileExperience {
   private readonly _profile = inject(Profile);

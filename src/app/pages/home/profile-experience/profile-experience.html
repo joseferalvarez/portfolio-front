@@ -7,7 +7,7 @@
 
   <hlm-item-group class="mt-10 flex flex-col">
     @for(experience of experiences; track $index){
-    <a hlmItem [href]="experience.company.webpage" variant="outline">
+    <a hlmItem [href]="experience.company.webpage" variant="outline" target="_blank" role="listitem">
       <hlm-item-media variant="icon" size="xl">
         <img [src]="experience.company.logo" [alt]="experience.company.name" class="object-contain rounded" width="50"
           height="50">

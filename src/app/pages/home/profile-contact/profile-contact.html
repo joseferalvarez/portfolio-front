@@ -1,0 +1,62 @@
+<section>
+
+  <h2 class="flex flex-col text-7xl font-bold">
+    @for (title of title; track $index) {
+    <span [class]="$index === 1 ? 'opacity-30' : ''">{{ title | uppercase }}</span>
+    }
+  </h2>
+
+  <form [formRoot]="contactForm" class="mt-10 border p-6 rounded-lg">
+    <hlm-field-group variant="stack" class="grid grid-cols-2">
+      <hlm-field>
+        <hlm-field-label for="name">
+          Name
+          <span class="text-destructive">*</span>
+        </hlm-field-label>
+        <input hlmInput id="name" type="text" placeholder="John Doe" [formField]="contactForm.name" />
+        <hlm-field-error validator="required">Name is required</hlm-field-error>
+        <hlm-field-error validator="minLength">Name must be at least 3 characters</hlm-field-error>
+        <hlm-field-error validator="maxLength">Name must be at most 50 characters</hlm-field-error>
+      </hlm-field>
+      <hlm-field>
+        <hlm-field-label for="email">
+          Email
+          <span class="text-destructive">*</span>
+        </hlm-field-label>
+        <input hlmInput id="email" type="email" placeholder="johndoe@example.com" [formField]="contactForm.email" />
+        <hlm-field-error validator="required">Email is required</hlm-field-error>
+        <hlm-field-error validator="email">Invalid email</hlm-field-error>
+      </hlm-field>
+      <hlm-field>
+        <hlm-field-label for="phone">Phone</hlm-field-label>
+        <input hlmInput id="phone" placeholder="+1 (555) 555-5555" [formField]="contactForm.phone" />
+        <hlm-field-description>Add your phone extension</hlm-field-description>
+      </hlm-field>
+      <hlm-field>
+        <hlm-field-label for="company">Company</hlm-field-label>
+        <input hlmInput id="company" placeholder="My Company Name" [formField]="contactForm.company" />
+        <hlm-field-description>Add your company name or website URL</hlm-field-description>
+      </hlm-field>
+      <hlm-field class="col-span-2">
+        <hlm-field-label for="linkedin">Linkedin</hlm-field-label>
+        <input hlmInput id="linkedin" placeholder="https://linkedin.com/johndoe" [formField]="contactForm.linkedin" />
+        <hlm-field-description>Add your LinkedIn profile URL</hlm-field-description>
+      </hlm-field>
+      <hlm-field class="col-span-2">
+        <hlm-field-label for="message">
+          Message
+          <span class="text-destructive">*</span>
+        </hlm-field-label>
+        <textarea hlmInput id="message" placeholder="Write your message" class="min-h-[100px] resize-y"
+          [formField]="contactForm.message"></textarea>
+        <hlm-field-error validator="required">Message is required</hlm-field-error>
+        <hlm-field-error validator="minLength">Message must be at least 10 characters</hlm-field-error>
+        <hlm-field-error validator="maxLength">Message must be at most 2000 characters</hlm-field-error>
+      </hlm-field>
+    </hlm-field-group>
+
+    <hlm-field class="mt-5">
+      <button hlmBtn variant="default" [disabled]="contactForm().submitting()">Send message</button>
+    </hlm-field>
+  </form>
+</section>
