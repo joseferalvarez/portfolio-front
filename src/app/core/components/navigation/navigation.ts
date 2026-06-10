@@ -1,0 +1,49 @@
+import { ViewportScroller } from "@angular/common";
+import { Component, inject } from "@angular/core";
+import { NgIcon, provideIcons } from "@ng-icons/core";
+import { lucideBackpack, lucideBoxes, lucideBriefcaseBusiness, lucideEdit, lucideHome, lucideToolCase } from "@ng-icons/lucide";
+import { HlmCardImports } from "@spartan-ng/helm/card";
+import { HlmIconImports } from "@spartan-ng/helm/icon";
+import { HlmNavigationMenuImports } from "@spartan-ng/helm/navigation-menu";
+import { HlmSeparator } from "@spartan-ng/helm/separator";
+import { HlmTooltipImports } from "@spartan-ng/helm/tooltip";
+import { ToggleThemeComponent } from "../toggle-theme/toggle-theme";
+import { BrnCalendarMonthSelect } from "@spartan-ng/brain/calendar";
+
+@Component({
+  selector: "jf-navigation",
+  templateUrl: "./navigation.html",
+  imports: [HlmNavigationMenuImports, NgIcon, HlmIconImports, HlmTooltipImports, HlmCardImports, HlmSeparator, ToggleThemeComponent, BrnCalendarMonthSelect],
+  viewProviders: [provideIcons({ lucideHome, lucideBoxes, lucideBriefcaseBusiness, lucideToolCase, lucideBackpack, lucideEdit })]
+})
+export class NavigationComponent {
+  private readonly vieportScroller = inject(ViewportScroller);
+
+  ngOnInit() {
+    this.vieportScroller.setOffset([0, 100]);
+  }
+
+  protected goToProfile() {
+    this.vieportScroller.scrollToAnchor("profile");
+  }
+
+  protected goToProjects() {
+    this.vieportScroller.scrollToAnchor("projects");
+  }
+
+  protected goToExperience() {
+    this.vieportScroller.scrollToAnchor("experience");
+  }
+
+  protected goToStack() {
+    this.vieportScroller.scrollToAnchor("stack");
+  }
+
+  protected goToEducation() {
+    this.vieportScroller.scrollToAnchor("education");
+  }
+
+  protected goToContact() {
+    this.vieportScroller.scrollToAnchor("contact");
+  }
+}

@@ -1,24 +1,33 @@
-import { Injectable, signal, computed } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Injectable, inject, PLATFORM_ID, RendererFactory2, DOCUMENT, signal } from '@angular/core';
 import { Theme } from '@models/theme';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ThemeService {
-  private readonly _theme = signal<Theme>('default');
-  readonly theme = computed(() => this._theme());
+  private readonly _platformId = inject(PLATFORM_ID);
+  private readonly _renderer = inject(RendererFactory2).createRenderer(null, null);
+  private readonly _document = inject(DOCUMENT);
 
-  toggleTheme() {
-    this._theme.update((theme) => {
-      switch (theme) {
-        case 'default':
-          if (!window.matchMedia) return 'light';
-          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark';
-        case 'dark':
-          return 'light';
-        case 'light':
-          return 'dark';
-      }
-    });
+  theme = signal<Theme>('light');
+
+  syncTheme() {
+    if (!isPlatformBrowser(this._platformId)) return;
+    this.theme.set(localStorage.getItem('theme') as Theme || 'light');
+  }
+
+  toggleThemeClass() {
+    if (!isPlatformBrowser(this._platformId)) return;
+
+    if (this.theme() === 'light') {
+      this.theme.set('dark');
+      this._renderer.addClass(this._document.documentElement, 'dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      this.theme.set('light');
+      this._renderer.removeClass(this._document.documentElement, 'dark');
+      localStorage.setItem('theme', 'light');
+    }
   }
 }

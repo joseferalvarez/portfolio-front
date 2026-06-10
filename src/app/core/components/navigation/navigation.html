@@ -1,0 +1,42 @@
+<hlm-card class="w-fit mx-auto py-2 animate-(--animate-menu)">
+  <div hlmCardContent class="flex flex-row gap-2 items-center px-4">
+    <nav hlmNavigationMenu>
+      <ul hlmNavigationMenuList>
+        <li hlmNavigationMenuItem [hlmTooltip]="'Profile'">
+          <a hlmNavigationMenuLink (click)="goToProfile()">
+            <ng-icon hlm name="lucideHome"></ng-icon>
+          </a>
+        </li>
+        <li hlmNavigationMenuItem [hlmTooltip]="'Projects'">
+          <a hlmNavigationMenuLink (click)="goToProjects()">
+            <ng-icon hlm name="lucideBoxes"></ng-icon>
+          </a>
+        </li>
+        <li hlmNavigationMenuItem [hlmTooltip]="'Experience'">
+          <a hlmNavigationMenuLink (click)="goToExperience()">
+            <ng-icon hlm name="lucideBriefcaseBusiness"></ng-icon>
+          </a>
+        </li>
+        <li hlmNavigationMenuItem [hlmTooltip]="'Stack'">
+          <a hlmNavigationMenuLink (click)="goToStack()">
+            <ng-icon hlm name="lucideToolCase"></ng-icon>
+          </a>
+        </li>
+        <li hlmNavigationMenuItem [hlmTooltip]="'Education'">
+          <a hlmNavigationMenuLink (click)="goToEducation()">
+            <ng-icon hlm name="lucideBackpack"></ng-icon>
+          </a>
+        </li>
+        <li hlmNavigationMenuItem [hlmTooltip]="'Contact'">
+          <a hlmNavigationMenuLink (click)="goToContact()">
+            <ng-icon hlm name="lucideEdit"></ng-icon>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div hlmSeparator orientation="vertical"></div>
+
+    <jf-toggle-theme></jf-toggle-theme>
+  </div>
+</hlm-card>

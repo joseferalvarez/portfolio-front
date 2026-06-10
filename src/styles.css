@@ -71,11 +71,46 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+html{
+  scroll-behavior: smooth;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@theme{
+  --animate-menu: fallBounce 800ms ease-in-out;
+
+  @keyframes fallBounce {
+    0% {
+      transform: translateY(-120px) scaleX(1) scaleY(1);
+    }
+    40% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+    65% {
+      transform: translateY(0);
+    }
+    75% {
+      transform: translateY(-10px);
+    }
+    85% {
+      transform: translateY(0);
+    }
+    92% {
+      transform: translateY(-5px);
+    }
+    100% {
+      transform: translateY(0);
+    }
   }
 }

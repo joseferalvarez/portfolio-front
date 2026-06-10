@@ -6,7 +6,7 @@ import { ProfileExperience } from "./profile-experience/profile-experience";
 import { ProfileTechnologies } from "./profile-technologies/profile-technologies";
 import { ProfileEducation } from "./profile-education/profile-education";
 import { ProfileContact } from "./profile-contact/profile-contact";
-import { NavigationComponent } from "../../core/components/navigation";
+import { NavigationComponent } from "../../core/components/navigation/navigation";
 
 @Component({
   selector: 'app-home',
