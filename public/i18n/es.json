@@ -1,0 +1,78 @@
+{
+  "menu": {
+    "profile": "Perfil",
+    "projects": "Proyectos",
+    "experience": "Experiencia",
+    "education": "Educación",
+    "stack": "Stack",
+    "contact": "Contacto",
+    "light": "Modo claro",
+    "dark": "Modo oscuro"
+  },
+  "profile": {
+    "card": {
+      "download_cv": "Descargar CV"
+    },
+    "profile_section": {
+      "social_media": "Visita mi perfil de $SOCIAL_MEDIA"
+    },
+    "projects_section": {
+      "title": "Proyectos Recientes"
+    },
+    "experience_section": {
+      "title": "Experiencia Profesional"
+    },
+    "stack_section": {
+      "title": "Stack Tecnológico"
+    },
+    "education_section": {
+      "title": "Educación Relacionada"
+    },
+    "contact_section": {
+      "title": "Contacta Conmigo",
+      "name": {
+        "label": "Nombre",
+        "placeholder": "John Doe",
+        "required": "El nombre es requerido",
+        "min_length": "El nombre debe tener al menos 3 caracteres",
+        "max_length": "El nombre debe tener 50 caracteres como máximo"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "johndoe@mydomain.com",
+        "required": "El email es requerido",
+        "email": "Email inválido"
+      },
+      "phone": {
+        "label": "Teléfono",
+        "placeholder": "+34 654 12 34 56",
+        "description": "Añade tu número de teléfono"
+      },
+      "company": {
+        "label": "Empresa",
+        "placeholder": "Mi Empresa",
+        "description": "Añade tu empresa o sitio web"
+      },
+      "linkedin": {
+        "label": "LinkedIn",
+        "placeholder": "https://linkedin.com/johndoe",
+        "description": "Añade tu perfil de LinkedIn"
+      },
+      "message": {
+        "label": "Mensaje",
+        "placeholder": "Hola, soy John Doe...",
+        "required": "El mensaje es requerido",
+        "min_length": "El mensaje debe tener al menos 10 caracteres",
+        "max_length": "El mensaje debe tener 2000 caracteres como máximo"
+      },
+      "send": {
+        "button": "Send Message"
+      }
+    }
+  },
+  "toast": {
+    "contact": {
+      "success": "Mensaje enviado con éxito"
+    }
+  }
+}

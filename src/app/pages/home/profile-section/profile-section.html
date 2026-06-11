@@ -19,8 +19,9 @@
         <img [src]="socialAccount.icon" [alt]="socialAccount.name" class="object-contain bg-gray-100 p-1" />
       </hlm-item-media>
       <hlm-item-content class="w-full flex flex-col items-center">
-        <hlm-item-title class="text-lg text-center">{{`Check out my ${socialAccount.name} account` |
-          uppercase}}</hlm-item-title>
+        <hlm-item-title class="text-lg text-center">
+          {{translation().social_media.replace('$SOCIAL_MEDIA', socialAccount.name) | uppercase}}
+        </hlm-item-title>
       </hlm-item-content>
       <hlm-item-media variant="icon" class="self-end border border-foreground rounded p-1">
         <ng-icon name="lucideArrowRight" hlm size="sm"></ng-icon>

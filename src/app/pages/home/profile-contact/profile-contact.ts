@@ -1,5 +1,5 @@
 import { UpperCasePipe } from "@angular/common";
-import { Component, inject, signal } from "@angular/core";
+import { Component, computed, inject, signal } from "@angular/core";
 import { HlmButtonImports } from "@spartan-ng/helm/button";
 import { HlmFieldImports } from "@spartan-ng/helm/field";
 import { HlmInputImports } from "@spartan-ng/helm/input";
@@ -7,6 +7,7 @@ import { email, form, FormField, maxLength, minLength, required, FormRoot } from
 import { Contact } from "@models/contact";
 import { ContactService } from "@services/contact";
 import { toast } from "@spartan-ng/brain/sonner";
+import { LangService } from "@services/lang";
 
 @Component({
   selector: "profile-contact",
@@ -15,7 +16,10 @@ import { toast } from "@spartan-ng/brain/sonner";
 })
 export class ProfileContact {
   private readonly _contactService = inject(ContactService);
-  protected readonly title = ['Let\'s Work', 'Together'];
+  private readonly _lang = inject(LangService);
+  protected readonly title = computed(() => this._lang.translations()?.profile?.contact_section?.title.split(' '));
+  protected readonly translations = computed(() => this._lang.translations()?.profile?.contact_section);
+  protected readonly contact = computed(() => this._lang.translations()?.toast?.contact);
   protected contactModel = signal<Contact>({
     name: "",
     email: "",
@@ -33,7 +37,7 @@ export class ProfileContact {
     email(schemaPath.email, { message: 'Invalid email' });
     required(schemaPath.message, { message: 'Message is required' });
     minLength(schemaPath.message, 10, { message: 'Message must be at least 10 characters' });
-    maxLength(schemaPath.message, 500, { message: 'Message must be at most 2000 characters' });
+    maxLength(schemaPath.message, 2000, { message: 'Message must be at most 2000 characters' });
   },
     {
       submission: {
@@ -47,7 +51,7 @@ export class ProfileContact {
             message: field().value().message
           });
 
-          toast.success("Message sent successfully");
+          toast.success(this.contact()?.success);
           field().reset();
         }
       }

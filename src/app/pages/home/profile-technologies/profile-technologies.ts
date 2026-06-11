@@ -1,5 +1,6 @@
 import { JsonPipe, UpperCasePipe } from "@angular/common";
 import { Component, computed, inject } from "@angular/core";
+import { LangService } from "@services/lang";
 import { Profile } from "@services/profile";
 import { HlmBadge } from "@spartan-ng/helm/badge";
 import { HlmItemImports } from "@spartan-ng/helm/item";
@@ -12,7 +13,8 @@ import { HlmTabsImports } from "@spartan-ng/helm/tabs";
 })
 export class ProfileTechnologies {
   private readonly _profile = inject(Profile);
-  protected readonly title = 'Tech Stack'.split(' ')
+  private readonly _lang = inject(LangService);
+  protected readonly title = computed(() => this._lang.translations()?.profile?.stack_section?.title.split(' '))
   protected readonly technologies = this._profile.profileTechnologies()
 
   protected readonly categories = computed(() => {

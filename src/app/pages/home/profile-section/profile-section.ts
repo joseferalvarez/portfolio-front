@@ -6,6 +6,7 @@ import { HlmItemImports } from '@spartan-ng/helm/item';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideBriefcaseBusiness, lucideArrowRight, lucideBoxes } from '@ng-icons/lucide';
 import { HlmIcon } from '@spartan-ng/helm/icon';
+import { LangService } from '@services/lang';
 
 @Component({
   selector: 'profile-section',
@@ -15,7 +16,10 @@ import { HlmIcon } from '@spartan-ng/helm/icon';
 })
 export class ProfileSection {
   protected readonly _profile = inject(Profile);
+  protected readonly _lang = inject(LangService);
   protected readonly hlmLead = hlmLead;
+
+  protected readonly translation = computed(() => this._lang.translations().profile.profile_section);
 
   protected readonly position = computed(() => {
     if (!this._profile.profileSection()) return 'Software Engineer'.split(' ');

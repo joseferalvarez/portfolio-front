@@ -1,4 +1,4 @@
-<button hlmToggle (click)="toggleTheme()">
+<button hlmToggle [hlmTooltip]="translation()" (click)="toggleTheme()">
   @if(currentTheme() === 'light'){
   <ng-icon hlm name="lucideMoon" class="opacity-60"></ng-icon>
   }@else{

@@ -1,5 +1,6 @@
 import { DatePipe, UpperCasePipe } from "@angular/common";
-import { Component, inject } from "@angular/core";
+import { Component, computed, inject } from "@angular/core";
+import { LangService } from "@services/lang";
 import { Profile } from "@services/profile";
 import { HlmItemImports } from "@spartan-ng/helm/item";
 
@@ -10,6 +11,7 @@ import { HlmItemImports } from "@spartan-ng/helm/item";
 })
 export class ProfileEducation {
   private readonly _profile = inject(Profile);
-  protected readonly title = 'Related Education'.split(' ')
+  private readonly _lang = inject(LangService);
+  protected readonly title = computed(() => this._lang.translations()?.profile?.education_section?.title.split(' '));
   protected readonly educations = this._profile.profileEducations()
 }

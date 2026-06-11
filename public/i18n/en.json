@@ -1,0 +1,78 @@
+{
+  "menu": {
+    "profile": "Profile",
+    "projects": "Projects",
+    "experience": "Experience",
+    "education": "Education",
+    "stack": "Stack",
+    "contact": "Contact",
+    "light": "Light Mode",
+    "dark": "Dark Mode"
+  },
+  "profile": {
+    "card": {
+      "download_cv": "Download CV"
+    },
+    "profile_section": {
+      "social_media": "Check Out My $SOCIAL_MEDIA Profile"
+    },
+    "projects_section": {
+      "title": "Recent Projects"
+    },
+    "experience_section": {
+      "title": "Professional Experience"
+    },
+    "stack_section": {
+      "title": "Tech Stack"
+    },
+    "education_section": {
+      "title": "Related Education"
+    },
+    "contact_section": {
+      "title": "Let's Talk",
+      "name": {
+        "label": "Name",
+        "placeholder": "John Doe",
+        "required": "Name is required",
+        "min_length": "Name must be at least 3 characters",
+        "max_length": "Name must be at most 50 characters"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "johndoe@mydomain.com",
+        "required": "Email is required",
+        "email": "Invalid email"
+      },
+      "phone": {
+        "label": "Phone",
+        "placeholder": "+1 (555) 555-5555",
+        "description": "Add your phone number"
+      },
+      "company": {
+        "label": "Company",
+        "placeholder": "My Company Name",
+        "description": "Add your company name or website URL"
+      },
+      "linkedin": {
+        "label": "LinkedIn",
+        "placeholder": "https://linkedin.com/johndoe",
+        "description": "Add your LinkedIn profile URL"
+      },
+      "message": {
+        "label": "Message",
+        "placeholder": "Hello, I'm John Doe...",
+        "required": "Message is required",
+        "min_length": "Message must be at least 10 characters",
+        "max_length": "Message must be at most 2000 characters"
+      },
+      "send": {
+        "button": "Send Message"
+      }
+    }
+  },
+  "toast": {
+    "contact": {
+      "success": "Message sent successfully"
+    }
+  }
+}

@@ -2,32 +2,32 @@
   <div hlmCardContent class="flex flex-row gap-2 items-center px-4">
     <nav hlmNavigationMenu>
       <ul hlmNavigationMenuList>
-        <li hlmNavigationMenuItem [hlmTooltip]="'Profile'">
+        <li hlmNavigationMenuItem [hlmTooltip]="translation()?.profile">
           <a hlmNavigationMenuLink (click)="goToProfile()">
             <ng-icon hlm name="lucideHome"></ng-icon>
           </a>
         </li>
-        <li hlmNavigationMenuItem [hlmTooltip]="'Projects'">
+        <li hlmNavigationMenuItem [hlmTooltip]="translation()?.projects">
           <a hlmNavigationMenuLink (click)="goToProjects()">
             <ng-icon hlm name="lucideBoxes"></ng-icon>
           </a>
         </li>
-        <li hlmNavigationMenuItem [hlmTooltip]="'Experience'">
+        <li hlmNavigationMenuItem [hlmTooltip]="translation()?.experience">
           <a hlmNavigationMenuLink (click)="goToExperience()">
             <ng-icon hlm name="lucideBriefcaseBusiness"></ng-icon>
           </a>
         </li>
-        <li hlmNavigationMenuItem [hlmTooltip]="'Stack'">
+        <li hlmNavigationMenuItem [hlmTooltip]="translation()?.stack">
           <a hlmNavigationMenuLink (click)="goToStack()">
             <ng-icon hlm name="lucideToolCase"></ng-icon>
           </a>
         </li>
-        <li hlmNavigationMenuItem [hlmTooltip]="'Education'">
+        <li hlmNavigationMenuItem [hlmTooltip]="translation()?.education">
           <a hlmNavigationMenuLink (click)="goToEducation()">
             <ng-icon hlm name="lucideBackpack"></ng-icon>
           </a>
         </li>
-        <li hlmNavigationMenuItem [hlmTooltip]="'Contact'">
+        <li hlmNavigationMenuItem [hlmTooltip]="translation()?.contact">
           <a hlmNavigationMenuLink (click)="goToContact()">
             <ng-icon hlm name="lucideEdit"></ng-icon>
           </a>

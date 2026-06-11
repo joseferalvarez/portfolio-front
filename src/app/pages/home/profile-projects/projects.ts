@@ -1,10 +1,11 @@
 import { JsonPipe, UpperCasePipe } from "@angular/common";
-import { Component, inject } from "@angular/core";
+import { Component, computed, inject } from "@angular/core";
 import { NgIcon, provideIcons } from "@ng-icons/core";
 import { lucideExternalLink } from "@ng-icons/lucide";
 import { Profile } from "@services/profile";
 import { HlmItemImports } from "@spartan-ng/helm/item";
 import { HlmIcon } from "@spartan-ng/helm/icon";
+import { LangService } from "@services/lang";
 
 @Component(
   {
@@ -16,6 +17,8 @@ import { HlmIcon } from "@spartan-ng/helm/icon";
 )
 export class ProfileProjects {
   private readonly _profile = inject(Profile);
-  protected readonly title = 'Recent Projects'.split(' ');
+  private readonly _lang = inject(LangService);
+
+  protected readonly title = computed(() => this._lang.translations()?.profile?.projects_section?.title.split(' '));
   protected readonly projects = this._profile.profileProjects();
 }

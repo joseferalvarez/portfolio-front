@@ -1,6 +1,6 @@
 <section id="experience">
   <h2 class="flex flex-col text-7xl font-bold">
-    @for (title of title; track $index) {
+    @for (title of title(); track $index) {
     <span [class]="$index === 1 ? 'opacity-30' : ''">{{ title | uppercase }}</span>
     }
   </h2>

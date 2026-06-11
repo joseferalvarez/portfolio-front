@@ -1,5 +1,5 @@
 import { ViewportScroller } from "@angular/common";
-import { Component, inject } from "@angular/core";
+import { Component, computed, inject } from "@angular/core";
 import { NgIcon, provideIcons } from "@ng-icons/core";
 import { lucideBackpack, lucideBoxes, lucideBriefcaseBusiness, lucideEdit, lucideHome, lucideToolCase } from "@ng-icons/lucide";
 import { HlmCardImports } from "@spartan-ng/helm/card";
@@ -8,16 +8,18 @@ import { HlmNavigationMenuImports } from "@spartan-ng/helm/navigation-menu";
 import { HlmSeparator } from "@spartan-ng/helm/separator";
 import { HlmTooltipImports } from "@spartan-ng/helm/tooltip";
 import { ToggleThemeComponent } from "../toggle-theme/toggle-theme";
-import { BrnCalendarMonthSelect } from "@spartan-ng/brain/calendar";
+import { LangService } from "@services/lang";
 
 @Component({
   selector: "jf-navigation",
   templateUrl: "./navigation.html",
-  imports: [HlmNavigationMenuImports, NgIcon, HlmIconImports, HlmTooltipImports, HlmCardImports, HlmSeparator, ToggleThemeComponent, BrnCalendarMonthSelect],
+  imports: [HlmNavigationMenuImports, NgIcon, HlmIconImports, HlmTooltipImports, HlmCardImports, HlmSeparator, ToggleThemeComponent],
   viewProviders: [provideIcons({ lucideHome, lucideBoxes, lucideBriefcaseBusiness, lucideToolCase, lucideBackpack, lucideEdit })]
 })
 export class NavigationComponent {
   private readonly vieportScroller = inject(ViewportScroller);
+  private readonly _lang = inject(LangService);
+  protected readonly translation = computed(() => this._lang.translations().menu)
 
   ngOnInit() {
     this.vieportScroller.setOffset([0, 100]);

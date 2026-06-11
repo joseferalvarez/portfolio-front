@@ -1,5 +1,6 @@
-import { DatePipe, JsonPipe, UpperCasePipe } from "@angular/common";
-import { Component, inject } from "@angular/core";
+import { DatePipe, UpperCasePipe } from "@angular/common";
+import { Component, computed, inject } from "@angular/core";
+import { LangService } from "@services/lang";
 import { Profile } from "@services/profile";
 import { HlmItemImports } from "@spartan-ng/helm/item";
 
@@ -10,6 +11,7 @@ import { HlmItemImports } from "@spartan-ng/helm/item";
 })
 export class ProfileExperience {
   private readonly _profile = inject(Profile);
-  protected readonly title = 'Professional Experience'.split(' ');
+  private readonly _lang = inject(LangService);
   protected readonly experiences = this._profile.profileExperiences();
+  protected readonly title = computed(() => this._lang.translations()?.profile?.experience_section?.title.split(' '));
 }

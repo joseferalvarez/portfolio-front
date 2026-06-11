@@ -5,7 +5,9 @@
     <p hlmCardDescription class="text-center mt-2">{{ profile()?.bio }}</p>
   </hlm-card-header>
   <hlm-card-footer class="flex flex-col gap-4">
-    <a [href]="profile()?.curriculum" hlmBtn class="w-full" target="_blank">Download CV</a>
+    <a [href]="profile()?.curriculum" hlmBtn class="w-full" target="_blank">
+      {{translation()?.download_cv}}
+    </a>
     <hlm-item-group class="w-3/4 grid grid-cols-4 gap-2">
       @for (account of profile()?.social_accounts; track account.name) {
       <a [href]="account.url" variant="muted" target="_blank"
