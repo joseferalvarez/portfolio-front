@@ -1,5 +1,5 @@
 <section id="experience">
-  <h2 class="flex flex-col text-7xl font-bold">
+  <h2 class="flex flex-col text-6xl md:text-7xl font-bold">
     @for (title of title(); track $index) {
     <span [class]="$index === 1 ? 'opacity-30' : ''">{{ title | uppercase }}</span>
     }
@@ -18,10 +18,19 @@
             {{experience.position}} at {{experience.company.name}}
           </span>
           <span class="opacity-50">
-            · {{experience.init_date | date: 'yyyy/MM'}} - {{(experience.end_date | date: 'yyyy/MM') || 'Present'}}
+            · {{experience.init_date | date: 'yyyy/MM'}} - {{(experience.end_date | date: 'yyyy/MM') ||
+            translation().present}}
           </span>
         </hlm-item-title>
         <hlm-item-description class="w-full">{{experience.description}}</hlm-item-description>
+
+        <div class="mt-3 flex flex-wrap gap-1">
+          @for(tech of experience.technologies; track $index){
+          <span hlmBadge variant="outline" class="text-xs">
+            {{tech}}
+          </span>
+          }
+        </div>
       </hlm-item-content>
     </a>
     }

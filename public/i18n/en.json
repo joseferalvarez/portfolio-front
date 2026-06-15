@@ -20,7 +20,8 @@
       "title": "Recent Projects"
     },
     "experience_section": {
-      "title": "Professional Experience"
+      "title": "Professional Experience",
+      "present": "Present"
     },
     "stack_section": {
       "title": "Tech Stack"

@@ -1,0 +1,26 @@
+<nav hlmNavigationMenu>
+  <ul hlmNavigationMenuList>
+    <li hlmNavigationMenuItem>
+      <button hlmNavigationMenuTrigger class="bg-transparent opacity-60">
+        <ng-icon hlm size="sm" name="lucideLanguages" class="mr-2" />
+        {{currentLang | uppercase}}
+        <ng-icon hlm size="sm" name="lucideChevronDown"
+          class="relative top-px ml-1 size-3 transition duration-300 group-data-[state=open]:rotate-180" />
+      </button>
+      <hlm-navigation-menu-content *hlmNavigationMenuPortal>
+        <ul>
+          <li>
+            <a hlmNavigationMenuLink href="/en">
+              English
+            </a>
+          </li>
+          <li>
+            <a hlmNavigationMenuLink href="/es">
+              Spanish
+            </a>
+          </li>
+        </ul>
+      </hlm-navigation-menu-content>
+    </li>
+  </ul>
+</nav>

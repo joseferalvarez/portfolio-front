@@ -1,19 +1,19 @@
 <section id="stack">
-  <h2 class="flex flex-col text-7xl font-bold">
+  <h2 class="flex flex-col text-6xl md:text-7xl font-bold">
     @for (title of title(); track $index) {
     <span [class]="$index === 1 ? 'opacity-30' : ''">{{ title | uppercase }}</span>
     }
   </h2>
 
-  <hlm-tabs tab="starred" class="mt-10">
-    <hlm-tabs-list>
+  <hlm-tabs tab="starred" class="mt-10" orientation="horizontal">
+    <hlm-tabs-list class="hidden md:flex">
       @for(key of keys(); track key){
       <button [hlmTabsTrigger]="key">{{key | uppercase}}</button>
       }
     </hlm-tabs-list>
 
     @for(key of keys(); track key){
-    <div [hlmTabsContent]="key">
+    <div [hlmTabsContent]="key" class="mt-2">
       <hlm-item-group class="grid grid-cols-2 gap-5">
         @for (technology of categories()[key]; track $index) {
         <a hlmItem [href]="technology.webpage" variant="outline" size="sm" target="_blank" role="listitem">

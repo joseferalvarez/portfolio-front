@@ -9,11 +9,12 @@ import { HlmSeparator } from "@spartan-ng/helm/separator";
 import { HlmTooltipImports } from "@spartan-ng/helm/tooltip";
 import { ToggleThemeComponent } from "../toggle-theme/toggle-theme";
 import { LangService } from "@services/lang";
+import { LanguageSelectorComponent } from "../language-selector/language-selector";
 
 @Component({
   selector: "jf-navigation",
   templateUrl: "./navigation.html",
-  imports: [HlmNavigationMenuImports, NgIcon, HlmIconImports, HlmTooltipImports, HlmCardImports, HlmSeparator, ToggleThemeComponent],
+  imports: [HlmNavigationMenuImports, NgIcon, HlmIconImports, HlmTooltipImports, HlmCardImports, HlmSeparator, ToggleThemeComponent, LanguageSelectorComponent],
   viewProviders: [provideIcons({ lucideHome, lucideBoxes, lucideBriefcaseBusiness, lucideToolCase, lucideBackpack, lucideEdit })]
 })
 export class NavigationComponent {

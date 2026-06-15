@@ -41,6 +41,7 @@ const profileExperience = z.object({
   init_date: z.iso.date(),
   end_date: z.iso.date().optional().nullable(),
   company: company,
+  technologies: z.array(z.string()).optional(),
 });
 
 const profileTechnology = z.object({

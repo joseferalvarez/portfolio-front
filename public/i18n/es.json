@@ -20,7 +20,8 @@
       "title": "Proyectos Recientes"
     },
     "experience_section": {
-      "title": "Experiencia Profesional"
+      "title": "Experiencia Profesional",
+      "present": "Presente"
     },
     "stack_section": {
       "title": "Stack Tecnológico"
